@@ -1,0 +1,17 @@
+<div class="flex min-h-screen bg-background">
+  <app-sidebar></app-sidebar>
+
+  <main class="flex-1 ml-64 transition-all duration-300 ease-in-out">
+    <div class="p-6 max-w-7xl mx-auto">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+
+<p-toast position="top-right"></p-toast>
+<p-confirmDialog
+  header="Confirmação"
+  icon="pi pi-exclamation-triangle"
+  acceptLabel="Sim"
+  rejectLabel="Não"
+></p-confirmDialog>

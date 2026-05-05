@@ -1,0 +1,67 @@
+<aside
+  class="h-screen fixed left-0 top-0 z-40 flex flex-col transition-all duration-300 ease-in-out"
+  [ngClass]="collapsed() ? 'w-[72px]' : 'w-64'"
+  style="background-color: #1E3A8A;"
+>
+  <!-- Header -->
+  <div class="flex items-center justify-between px-4 h-16 border-b border-white/10">
+    <div class="flex items-center gap-3 overflow-hidden">
+      <div class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0">
+        <span class="text-white font-bold text-lg">P</span>
+      </div>
+      <span
+        class="text-white font-semibold text-lg whitespace-nowrap transition-opacity duration-200"
+        [ngClass]="collapsed() ? 'opacity-0 w-0' : 'opacity-100'"
+      >
+        Persona
+      </span>
+    </div>
+    <button
+      (click)="toggleSidebar()"
+      class="text-white/70 hover:text-white hover:bg-white/10 rounded-lg p-1.5 transition-colors flex-shrink-0"
+    >
+      <lucide-angular
+        [img]="collapsed() ? icons.Menu : icons.ChevronLeft"
+        [size]="20"
+        class="text-current"
+      ></lucide-angular>
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 py-4 px-3 space-y-1">
+    <a
+      routerLink="/pessoas"
+      routerLinkActive="bg-white/20 text-white"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 hover:bg-white/10 hover:text-white transition-all duration-200 group"
+    >
+      <lucide-angular
+        [img]="icons.Users"
+        [size]="20"
+        class="text-current flex-shrink-0"
+      ></lucide-angular>
+      <span
+        class="whitespace-nowrap transition-opacity duration-200"
+        [ngClass]="collapsed() ? 'opacity-0 w-0 overflow-hidden' : 'opacity-100'"
+      >
+        Pessoas
+      </span>
+    </a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="px-3 py-4 border-t border-white/10">
+    <div class="flex items-center gap-3 px-3">
+      <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
+        <span class="text-white text-sm font-medium">A</span>
+      </div>
+      <div
+        class="overflow-hidden transition-opacity duration-200"
+        [ngClass]="collapsed() ? 'opacity-0 w-0' : 'opacity-100'"
+      >
+        <p class="text-white text-sm font-medium truncate">Admin</p>
+        <p class="text-white/50 text-xs truncate">admin&#64;persona.com</p>
+      </div>
+    </div>
+  </div>
+</aside>
