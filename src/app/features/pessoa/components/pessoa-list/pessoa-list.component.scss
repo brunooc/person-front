@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+:host ::ng-deep {
+  .p-datatable {
+    .p-datatable-thead > tr > th {
+      background-color: #F8FAFC;
+      border-bottom: 2px solid #E2E8F0;
+      padding: 0.875rem 1rem;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+    }
+
+    .p-datatable-tbody > tr > td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .p-paginator {
+      border-top: 1px solid #E2E8F0;
+      padding: 0.75rem;
+    }
+  }
+
+  .p-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+  }
+}

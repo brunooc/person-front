@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.min.css";
+@import "primeicons/primeicons.css";
+
+:root {
+  --primary-color: #1E3A8A;
+  --secondary-color: #0EA5E9;
+  --surface-color: #FFFFFF;
+  --background-color: #F8FAFC;
+  --border-color: #E2E8F0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--background-color);
+}
+
+.p-toast {
+  z-index: 10000;
+}
+
+.p-button {
+  &.p-button-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background-color: #F1F5F9;
+  color: #334155;
+  font-weight: 600;
+}
+
+.skeleton-line {
+  height: 1rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

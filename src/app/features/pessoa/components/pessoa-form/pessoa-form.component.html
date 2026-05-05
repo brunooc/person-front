@@ -1,0 +1,147 @@
+<!-- Header -->
+<div class="mb-6">
+  <button
+    (click)="voltar()"
+    class="flex items-center gap-2 text-gray-500 hover:text-primary-900 transition-colors mb-3"
+  >
+    <lucide-angular [img]="icons.ArrowLeft" [size]="18"></lucide-angular>
+    <span class="text-sm font-medium">Voltar para lista</span>
+  </button>
+  <h1 class="text-2xl font-bold text-gray-800">
+    {{ isEditing() ? 'Editar Pessoa' : 'Nova Pessoa' }}
+  </h1>
+  <p class="text-gray-500 mt-1">
+    {{ isEditing() ? 'Atualize os dados da pessoa selecionada.' : 'Preencha os campos abaixo para cadastrar uma nova pessoa.' }}
+  </p>
+</div>
+
+<!-- Skeleton Loading -->
+<div *ngIf="loading()" class="bg-white rounded-xl shadow-sm border border-border p-8">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div *ngFor="let i of [1,2,3,4]">
+      <p-skeleton width="6rem" height="1rem" styleClass="mb-2"></p-skeleton>
+      <p-skeleton width="100%" height="2.5rem"></p-skeleton>
+    </div>
+  </div>
+  <div class="mt-6">
+    <p-skeleton width="6rem" height="1rem" styleClass="mb-2"></p-skeleton>
+    <p-skeleton width="3rem" height="1.5rem"></p-skeleton>
+  </div>
+</div>
+
+<!-- Form -->
+<form *ngIf="!loading()" [formGroup]="form" (ngSubmit)="onSubmit()" class="bg-white rounded-xl shadow-sm border border-border p-8">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Nome -->
+    <div class="flex flex-col">
+      <label for="nome" class="text-sm font-semibold text-gray-700 mb-1.5">
+        Nome <span class="text-red-500">*</span>
+      </label>
+      <input
+        id="nome"
+        type="text"
+        pInputText
+        formControlName="nome"
+        placeholder="Digite o nome completo"
+        class="w-full"
+        [ngClass]="{ 'ng-invalid ng-dirty': hasError('nome') }"
+      />
+      <small *ngIf="hasError('nome')" class="text-red-500 mt-1 text-xs">
+        {{ getError('nome') }}
+      </small>
+    </div>
+
+    <!-- Email -->
+    <div class="flex flex-col">
+      <label for="email" class="text-sm font-semibold text-gray-700 mb-1.5">
+        E-mail <span class="text-red-500">*</span>
+      </label>
+      <input
+        id="email"
+        type="email"
+        pInputText
+        formControlName="email"
+        placeholder="exemplo@email.com"
+        class="w-full"
+        [ngClass]="{ 'ng-invalid ng-dirty': hasError('email') }"
+      />
+      <small *ngIf="hasError('email')" class="text-red-500 mt-1 text-xs">
+        {{ getError('email') }}
+      </small>
+    </div>
+
+    <!-- Data de Nascimento -->
+    <div class="flex flex-col">
+      <label for="dataNascimento" class="text-sm font-semibold text-gray-700 mb-1.5">
+        Data de Nascimento <span class="text-red-500">*</span>
+      </label>
+      <p-calendar
+        id="dataNascimento"
+        formControlName="dataNascimento"
+        [maxDate]="maxDate"
+        dateFormat="dd/mm/yy"
+        placeholder="DD/MM/AAAA"
+        [showIcon]="true"
+        [showButtonBar]="true"
+        appendTo="body"
+        styleClass="w-full"
+        [ngClass]="{ 'ng-invalid ng-dirty': hasError('dataNascimento') }"
+      ></p-calendar>
+      <small *ngIf="hasError('dataNascimento')" class="text-red-500 mt-1 text-xs">
+        {{ getError('dataNascimento') }}
+      </small>
+    </div>
+
+    <!-- Endereço -->
+    <div class="flex flex-col">
+      <label for="endereco" class="text-sm font-semibold text-gray-700 mb-1.5">
+        Endereço <span class="text-red-500">*</span>
+      </label>
+      <input
+        id="endereco"
+        type="text"
+        pInputText
+        formControlName="endereco"
+        placeholder="Rua, número, bairro, cidade"
+        class="w-full"
+        [ngClass]="{ 'ng-invalid ng-dirty': hasError('endereco') }"
+      />
+      <small *ngIf="hasError('endereco')" class="text-red-500 mt-1 text-xs">
+        {{ getError('endereco') }}
+      </small>
+    </div>
+  </div>
+
+  <!-- Ativo -->
+  <div class="flex items-center gap-3 mt-6 pt-6 border-t border-gray-100">
+    <p-inputSwitch formControlName="ativo" inputId="ativo"></p-inputSwitch>
+    <label for="ativo" class="text-sm font-medium text-gray-700 cursor-pointer">
+      Pessoa ativa
+    </label>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-100">
+    <button
+      type="button"
+      pButton
+      (click)="voltar()"
+      class="px-6 py-2.5 border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 rounded-lg font-medium transition-colors"
+    >
+      Cancelar
+    </button>
+    <button
+      type="submit"
+      pButton
+      [disabled]="submitting()"
+      class="flex items-center gap-2 px-6 py-2.5 bg-primary-900 hover:bg-primary-800 text-white rounded-lg font-medium transition-colors"
+    >
+      <lucide-angular
+        [img]="submitting() ? icons.Loader2 : icons.Save"
+        [size]="18"
+        [ngClass]="{ 'animate-spin': submitting() }"
+      ></lucide-angular>
+      {{ isEditing() ? 'Atualizar' : 'Cadastrar' }}
+    </button>
+  </div>
+</form>
